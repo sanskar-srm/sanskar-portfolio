@@ -26,25 +26,17 @@ export const hackathonData: Milestone[] = [
 
 export const bootcampData: Milestone[] = [
   {
-    title: 'Firebase Studio Bootcamp',
-    issuer: 'Lets Upgrade',
-    url: '#',
-    imageUrl: '/bootcampCert/firebase.jpg',
-  },
-  {
     title: 'Solution Architecture Job Simulation',
     issuer: 'Amazon Web Services',
     url: '#',
     imageUrl: '/bootcampCert/AWS.jpg',
   },
-  {title: 'Android Development Workshop', issuer: 'Appirates - SRM University', url: '#'},
 ];
 
 export const coursesData: Milestone[] = [
   {title: 'OCI AI Foundations Associate', issuer: 'Oracle', url: '#', imageUrl: '/courseCert/OCIai.jpg'},
   {title: 'Advanced React JS Frontend', issuer: 'Udemy', url: '#', imageUrl: '/courseCert/react.jpg'},
   {title: 'Web Development', issuer: 'Udemy', url: '#', imageUrl: '/courseCert/WebDev.jpg'},
-  {title: 'DSA using JAVA', issuer: 'YouTube - Kunal Kushwaha', url: '#'},
 ];
 
 const visible = (list: Milestone[]) => list.filter(m => !m.hidden);
