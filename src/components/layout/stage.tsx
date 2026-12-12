@@ -10,9 +10,10 @@ const Scene = dynamic(() => import('@/components/three/scene'), {ssr: false});
 function FallbackBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="absolute -right-[10%] top-[8%] h-[60vmax] w-[60vmax] animate-drift rounded-full bg-[radial-gradient(circle_at_center,rgba(157,92,255,0.34),transparent_62%)] blur-2xl" />
+      <div className="absolute right-[8%] top-[18%] h-[min(44vw,440px)] w-[min(44vw,440px)] rounded-full opacity-60"
+        style={{backgroundImage: 'radial-gradient(circle at 26% 25%, transparent 15%, rgba(7,7,10,0.3) 48%, #07070a 78%), url(/space/moon-color.jpg)', backgroundSize: 'cover', boxShadow: '0 0 75px rgba(150,170,200,0.06)'}} />
       <div
-        className="absolute -left-[15%] bottom-[-10%] h-[55vmax] w-[55vmax] animate-drift rounded-full bg-[radial-gradient(circle_at_center,rgba(200,255,61,0.12),transparent_60%)] blur-2xl"
+        className="absolute -left-[15%] bottom-[-10%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(130,150,180,0.08),transparent_60%)] blur-2xl"
         style={{animationDelay: '-9s'}}
       />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#07070a_85%)]" />
@@ -22,7 +23,8 @@ function FallbackBackdrop() {
 
 export default function Stage() {
   const tier = useApp(s => s.tier);
-  const show3D = tier === 'mid' || tier === 'high';
+  const reducedMotion = useApp(s => s.reducedMotion);
+  const show3D = !reducedMotion && (tier === 'mid' || tier === 'high');
   return (
     <>
       <FallbackBackdrop />

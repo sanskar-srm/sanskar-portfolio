@@ -32,7 +32,7 @@ export default function Particles({count}: {count: number}) {
       uPixelRatio: {value: 1},
       uSize: {value: 38},
       uColor: {value: new THREE.Color('#d9d9e3')},
-      uColor2: {value: new THREE.Color('#c8ff3d')},
+      uColor2: {value: new THREE.Color('#a9bddc')},
     }),
     []
   );

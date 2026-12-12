@@ -10,6 +10,26 @@ import {useApp} from '@/lib/store';
 let lenisInstance: Lenis | null = null;
 export const getLenis = () => lenisInstance;
 
+const motionPreferenceKey = 'portfolio-reduced-motion';
+
+function applyMotionPreference(preference?: boolean) {
+  const caps = detectCapabilities(preference);
+  document.documentElement.toggleAttribute('data-reduced-motion', caps.reducedMotion);
+  useApp.getState().setCaps(caps);
+}
+
+let motionPreference: boolean | undefined;
+
+export function setMotionPreference(preference: boolean) {
+  motionPreference = preference;
+  try {
+    localStorage.setItem(motionPreferenceKey, String(preference));
+  } catch {
+    // The preference still works for this visit if storage is unavailable.
+  }
+  applyMotionPreference(preference);
+}
+
 export function scrollToTarget(target: string | HTMLElement | number) {
   const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
   if (el === null) return;
@@ -33,9 +53,17 @@ export default function Runtime() {
 
   // 1. Capabilities
   useEffect(() => {
-    useApp.getState().setCaps(detectCapabilities());
+    try {
+      const saved = localStorage.getItem(motionPreferenceKey);
+      if (saved === 'true' || saved === 'false') motionPreference = saved === 'true';
+    } catch {
+      // Fall back to the device preference if storage is unavailable.
+    }
+    applyMotionPreference(motionPreference);
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = () => useApp.getState().setCaps(detectCapabilities());
+    const onChange = () => {
+      if (motionPreference === undefined) applyMotionPreference();
+    };
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
@@ -73,7 +101,7 @@ export default function Runtime() {
 
       const app = useApp.getState();
       app.setChapter(Math.min(sections.length - 1, Math.floor(chapter)));
-      app.setNavHidden(!app.menuOpen && y > 160 && scroll.direction === 1);
+      app.setNavHidden(!reducedMotion && !app.menuOpen && y > 160 && scroll.direction === 1);
     };
 
     if (reducedMotion) {
@@ -97,7 +125,7 @@ export default function Runtime() {
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
-    if (!useApp.getState().loaded) lenis.stop();
+    if (!useApp.getState().loaded || useApp.getState().menuOpen) lenis.stop();
 
     return () => {
       gsap.ticker.remove(raf);

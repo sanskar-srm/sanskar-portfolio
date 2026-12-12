@@ -7,7 +7,7 @@ export const profile = {
   tagline:
     'Full-stack & React Native developer — building scalable web apps and native-feeling Android & iOS apps, while exploring generative AI.',
   bio: 'I’m a full-stack developer passionate about building scalable, user-friendly applications and exploring generative AI. I turn complex problems into intuitive solutions, combining modern technologies with creativity, leadership, and practical impact.',
-  photo: '/profile.jpg',
+  photo: '/profile/portrait.jpg',
   /** Served by app/resume/route.ts from the Google Drive link set in /admin */
   resume: '/resume',
   email: 'sanskarbhadani0810@gmail.com',

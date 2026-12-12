@@ -95,7 +95,7 @@ export default function Hero() {
         split.revert();
       };
     },
-    {dependencies: [loaded, reducedMotion, tier], scope: root}
+    {dependencies: [loaded, reducedMotion, tier], scope: root, revertOnUpdate: true}
   );
 
   return (

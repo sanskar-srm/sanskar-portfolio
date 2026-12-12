@@ -79,7 +79,7 @@ src/
     admin/auth.ts            scrypt verify, JWT cookie session, login throttle
     utils.ts                 cn() = twMerge(clsx())
   ai/                        Genkit config + flows (send-email is used; refine-project-descriptions is not)
-public/                      profile.jpg, projectCover/*, *Cert/*, appDev/<App>/{Logo,Screenshots}
+public/                      profile/, projects/{mobile,web}/, certificates/{hackathons,bootcamps,courses}/
 data/experience.json         Local-dev experience store (committed as []). data/settings.json is gitignored.
 scripts/hash-password.mjs
 ```
@@ -146,14 +146,14 @@ The six top-level sections, in order, carry `data-chapter`: `#top`, `#about`, `#
 
 ### 3.5 Pinning & ScrollTrigger rules
 
-Pins exist in: About (`refreshPriority: 3`), each App Dev showcase (`2.9 - index * 0.1`), Web App Dev gallery (`1`).
+Pins exist in About (`refreshPriority: 3`), the shared phone showcase (`2`), and the Web App Dev gallery (`1`).
 
 **MUST** for any new or changed pin:
 
 1. Pin an **inner** element, never the `data-chapter` section itself (the section must keep its full pin-spacer height).
 2. Give it a `refreshPriority` that is **higher for pins earlier in the page** (renumber the others if you insert one).
 3. After creating it, call `queueRefresh()`; in the cleanup, call `mm.revert()` and then `queueRefresh()`.
-4. Create pins inside `gsap.matchMedia()` (desktop `'(min-width: 1024px)'`) and provide a non-pinned path for mobile.
+4. Create pins inside `gsap.matchMedia()` (desktop `'(min-width: 1024px)'`). The app showcase pins only the phone on mobile.
 5. Guard with `if (tier === 'pending' || reducedMotion || !loaded) return;`.
 6. Keep pinned content ≤ the viewport height on 1280×720 (see the card width `calc((100svh-240px)*1.15)` in projects).
 
@@ -213,10 +213,11 @@ velocity), `Blob`, `Particles`, `Effects` (high tier only), `ReadySignal`. DOM c
   inside `<Environment>` — **no HDR downloads**. `ContactShadows` + `Float`.
 - The screen is a plane with a custom shader: a rounded-rect SDF mask, and a dissolve from `uA` to `uB` driven by
   `uMix` with a lime sweep edge.
-- `progress.current` (0..1 across all screens) is written by the showcase: a scroll-scrubbed pin on desktop, an
-  auto-advancing timeline on mobile, or clicks on captions and dots (`goTo`). The phone's rotation follows it.
+- One phone shows the selected app. Choosing a different app resets `progress.current` to the first screen.
+  Scrolling through the screenshots pins the showcase on desktop and just the phone on mobile. The feature buttons
+  and phone controls also select screenshots. With reduced motion, the controls work without pinning or scrubbing.
 - The canvas mounts only when the stage is within 600 px of the viewport (IntersectionObserver). Low tier or reduced
-  motion render `CssPhone` instead.
+  motion use the CSS phone preview.
 
 ### 4.4 Shader gotchas (all have bitten this project)
 
@@ -282,23 +283,24 @@ The grid (`xl:grid-cols-7`) and the About stat update automatically. Techs used 
 appear under "Also worked with".
 
 ### Add a Web App Dev project
-1. Put the cover in `public/projectCover/` (landscape; it's shown at `aspect-[2.1/1]` on desktop).
+1. Put the cover at `public/projects/web/<project-slug>/cover.jpg` (landscape; it's shown at `aspect-[2.1/1]` on desktop).
 2. Append to `projectsData` in `content/projects.ts`. Use `'#'` for missing links (`realLink()` hides them), and
    `hidden: true` for placeholders.
 
 Nothing else changes: the horizontal pin length is computed from `scrollWidth`.
 
 ### Add an App Dev project
-1. Add assets: `public/appDev/<Name>/Logo/icon.png` and `public/appDev/<Name>/Screenshots/*.jpeg`. Use portrait
-   screenshots, ideally 720×1600 (aspect ≈ 0.45 to match the screen plane).
+1. Put the icon at `public/projects/mobile/<app-slug>/icon.png` and add descriptively named images in the app's
+   `screenshots/` folder. Use portrait screenshots, ideally 720×1600 (aspect ≈ 0.45 to match the screen plane).
 2. Append to `appProjects`: `title, role, tagline, description, icon, githubUrl, platforms (['Android','iOS']),
    tech, screens: [{src, title, caption}]`. Take the tech stack from the app's real `package.json`; don't guess.
-3. That's all. Each app renders its own pinned `AppShowcase`, whose `refreshPriority` is computed as
-   `2.9 - index * 0.1` (always between About = 3 and the web gallery = 1, descending down the page). This supports up
-   to 9 apps. The A/B category pills read `appProjects.length` automatically.
+3. The first app opens by default. Each entry gets an expandable row and shares the same phone preview.
+   The App Dev category pill reads `appProjects.length` automatically.
 
 ### Add a hackathon, bootcamp or course
-`content/milestones.ts`. `imageUrl` adds a "View certificate" modal. `hidden: true` hides an entry.
+Add the entry in `content/milestones.ts`. Store the image under `public/certificates/hackathons/`, `bootcamps/`,
+or `courses/` and set `imageUrl` to its public path (without `public`) to show the "View certificate" button.
+`hidden: true` hides an entry.
 
 ### Add a new top-level section
 1. Create `components/sections/<name>.tsx` with `<section id="<id>" data-chapter aria-labelledby=…>` and a transparent background.

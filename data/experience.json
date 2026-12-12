@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "verge-mobile-application-developer",
+    "role": "Mobile Application Developer",
+    "company": "VERGE 2026",
+    "logo": "/projects/mobile/verge-2026/icon.png"
+  },
+  {
+    "id": "verge-event-manager-backend-operations",
+    "role": "Event Manager and Backend Operations",
+    "company": "VERGE 2025 & 2026",
+    "logo": "/projects/mobile/verge-2026/icon.png"
+  },
+  {
+    "id": "gdg-srmuh-operations-lead",
+    "role": "Operations Lead",
+    "company": "Google Developer Groups on Campus, SRM University Delhi-NCR",
+    "logo": "/logos/gdg.png"
+  },
+  {
+    "id": "theia-head-management",
+    "role": "Head of Management",
+    "company": "THEIA, the Photography Society of SRMUH",
+    "logo": "/logos/theia.png"
+  },
+  {
+    "id": "internshala-student-partner",
+    "role": "Student Partner",
+    "company": "Internshala",
+    "logo": "/logos/internshala.png"
+  },
+  {
+    "id": "letsupgrade-student-ambassador",
+    "role": "Student Ambassador",
+    "company": "LetsUpgrade",
+    "logo": "/logos/letsupgrade.webp"
+  }
+]

@@ -5,7 +5,7 @@ import {Canvas, useFrame} from '@react-three/fiber';
 import {Suspense, useRef, useState} from 'react';
 import {pointer, scroll} from '@/lib/live';
 import {useApp} from '@/lib/store';
-import Blob from './blob';
+import Moon from './moon';
 import Effects from './effects';
 import Particles from './particles';
 
@@ -60,7 +60,10 @@ export default function Scene() {
         />
         <Suspense fallback={null}>
           <CameraRig />
-          <Blob detail={high ? 64 : 36} />
+          <ambientLight intensity={0.12} color="#b5c4dc" />
+          <directionalLight position={[-3, 4, 5]} intensity={3} color="#fff5e6" />
+          <directionalLight position={[4, -1, -3]} intensity={0.35} color="#849cc0" />
+          <Moon detail={high ? 96 : 48} />
           <Particles count={high ? 1600 : 650} />
           {high && <Effects />}
           <ReadySignal />

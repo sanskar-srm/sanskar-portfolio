@@ -3,7 +3,7 @@
 import {AnimatePresence, motion} from 'motion/react';
 import {useEffect} from 'react';
 import {chapters, profile} from '@/content/profile';
-import {getLenis} from '@/components/providers/runtime';
+import {getLenis, setMotionPreference} from '@/components/providers/runtime';
 import {useApp} from '@/lib/store';
 import {cn} from '@/lib/utils';
 import Magnetic from '@/components/ui/magnetic';
@@ -11,12 +11,32 @@ import Magnetic from '@/components/ui/magnetic';
 const links = chapters.slice(1);
 const ease = [0.19, 1, 0.22, 1] as const;
 
+function MotionToggle({className}: {className?: string}) {
+  const enabled = useApp(s => s.reducedMotion);
+  return (
+    <button
+      type="button"
+      aria-pressed={enabled}
+      onClick={() => setMotionPreference(!enabled)}
+      className={cn(
+        'glass shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-medium hover:border-acid/50',
+        enabled && 'border-acid/50 text-acid',
+        className
+      )}
+    >
+      <span aria-hidden className={cn('h-1.5 w-1.5 rounded-full', enabled ? 'bg-acid' : 'bg-bone/45')} />
+      Reduce motion
+    </button>
+  );
+}
+
 export default function Nav() {
   const hidden = useApp(s => s.navHidden);
   const chapter = useApp(s => s.chapter);
   const menuOpen = useApp(s => s.menuOpen);
   const setMenuOpen = useApp(s => s.setMenuOpen);
   const loaded = useApp(s => s.loaded);
+  const reducedMotion = useApp(s => s.reducedMotion);
 
   useEffect(() => {
     const lenis = getLenis();
@@ -40,14 +60,14 @@ export default function Nav() {
         className="fixed inset-x-0 top-0 z-[80] px-4 pt-4 md:px-8 md:pt-6"
         initial={{y: -100}}
         animate={{y: loaded && !hidden ? 0 : -110}}
-        transition={{duration: 0.9, ease}}
+        transition={{duration: reducedMotion ? 0 : 0.9, ease}}
       >
         <nav aria-label="Primary" className="mx-auto flex max-w-[1600px] items-center justify-between">
           <a href="#top" className="group flex items-center gap-3" aria-label={`${profile.firstName} ${profile.lastName} — back to top`}>
             <span className="grid h-10 w-10 place-items-center rounded-full bg-bone font-display text-sm font-extrabold text-ink-950 transition-transform duration-500 ease-expo group-hover:rotate-[360deg]">
               SB
             </span>
-            <span className="hidden font-display text-sm font-semibold tracking-tight sm:block">
+            <span className="hidden font-display text-sm font-semibold tracking-tight sm:block md:hidden lg:block">
               {profile.firstName} {profile.lastName}
             </span>
           </a>
@@ -69,7 +89,7 @@ export default function Nav() {
                     <motion.span
                       layoutId="nav-pill"
                       className="absolute inset-0 rounded-full bg-acid"
-                      transition={{type: 'spring', stiffness: 380, damping: 32}}
+                      transition={reducedMotion ? {duration: 0} : {type: 'spring', stiffness: 380, damping: 32}}
                     />
                   )}
                   <span className="relative">{l.label}</span>
@@ -79,6 +99,7 @@ export default function Nav() {
           </div>
 
           <div className="flex items-center gap-2">
+            <MotionToggle className="hidden sm:inline-flex" />
             <Magnetic strength={0.3} className="hidden sm:inline-block">
               <a
                 href={profile.resume}
@@ -115,7 +136,7 @@ export default function Nav() {
             initial={{clipPath: 'circle(0% at calc(100% - 2.4rem) 2.4rem)'}}
             animate={{clipPath: 'circle(150% at calc(100% - 2.4rem) 2.4rem)'}}
             exit={{clipPath: 'circle(0% at calc(100% - 2.4rem) 2.4rem)'}}
-            transition={{duration: 0.8, ease}}
+            transition={{duration: reducedMotion ? 0 : 0.8, ease}}
           >
             <ul className="space-y-2">
               {links.map((l, i) => (
@@ -125,7 +146,7 @@ export default function Nav() {
                     className="flex items-baseline gap-4 font-display text-5xl font-bold tracking-tight"
                     initial={{y: '110%'}}
                     animate={{y: 0}}
-                    transition={{duration: 0.9, delay: 0.15 + i * 0.06, ease}}
+                    transition={{duration: reducedMotion ? 0 : 0.9, delay: reducedMotion ? 0 : 0.15 + i * 0.06, ease}}
                   >
                     <span className="font-mono text-xs text-acid">0{i + 1}</span>
                     {l.label}
@@ -139,9 +160,12 @@ export default function Nav() {
                   {s.label}
                 </a>
               ))}
-              <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="text-acid">
-                Resume ↗
-              </a>
+              <div className="flex items-center gap-3">
+                <MotionToggle className="inline-flex sm:hidden" />
+                <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="text-acid">
+                  Resume ↗
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

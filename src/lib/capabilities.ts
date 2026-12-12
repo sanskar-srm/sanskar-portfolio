@@ -2,8 +2,8 @@ import type {Tier} from './store';
 
 type Nav = Navigator & {deviceMemory?: number; connection?: {saveData?: boolean}};
 
-export function detectCapabilities(): {tier: Tier; reducedMotion: boolean; isTouch: boolean} {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+export function detectCapabilities(motionPreference?: boolean): {tier: Tier; reducedMotion: boolean; isTouch: boolean} {
+  const reducedMotion = motionPreference ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   const params = new URLSearchParams(window.location.search);
 

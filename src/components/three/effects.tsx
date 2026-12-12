@@ -23,7 +23,7 @@ export default function Effects() {
 
   return (
     <EffectComposer multisampling={0}>
-      <Bloom mipmapBlur intensity={0.95} luminanceThreshold={0.55} luminanceSmoothing={0.25} radius={0.75} />
+      <Bloom mipmapBlur intensity={0.2} luminanceThreshold={1} luminanceSmoothing={0.25} radius={0.5} />
       <ChromaticAberration
         ref={ca}
         offset={offset}

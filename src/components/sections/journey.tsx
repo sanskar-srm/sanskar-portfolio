@@ -20,24 +20,36 @@ function Node() {
 }
 
 function ExperienceItem({e}: {e: Experience}) {
+  const dates = e.start ? `${e.start} — ${e.end || 'Present'}` : e.end;
   return (
     <li className="relative pb-14 pl-8 md:pl-12">
       <Node />
       <FadeIn>
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-acid">
-          {e.start} — {e.end || 'Present'}
-          {e.location && <span className="text-mist"> · {e.location}</span>}
-        </p>
-        <h4 className="mt-3 font-display text-2xl font-bold tracking-tight md:text-4xl">{e.role}</h4>
-        <p className="mt-1 text-lg text-bone/70">
-          {e.link ? (
-            <a href={e.link} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 underline-offset-4 hover:text-acid">
-              {e.company}
-            </a>
-          ) : (
-            e.company
+        <div className="flex items-start justify-between gap-4 md:gap-6">
+          <div className="min-w-0">
+            {(dates || e.location) && (
+              <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-acid">
+                {dates}
+                {e.location && <span className="text-mist">{dates && ' · '}{e.location}</span>}
+              </p>
+            )}
+            <h4 className="font-display text-2xl font-bold tracking-tight md:text-4xl">{e.role}</h4>
+            <p className="mt-1 text-lg text-bone/70">
+              {e.link ? (
+                <a href={e.link} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 underline-offset-4 hover:text-acid">
+                  {e.company}
+                </a>
+              ) : (
+                e.company
+              )}
+            </p>
+          </div>
+          {e.logo && (
+            <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl bg-white md:h-16 md:w-28">
+              <Image src={e.logo} alt="" fill sizes="(min-width: 768px) 112px, 80px" className="object-contain p-2" />
+            </div>
           )}
-        </p>
+        </div>
         {e.description && <p className="mt-4 max-w-2xl leading-relaxed text-bone/65">{e.description}</p>}
         {e.highlights.length > 0 && (
           <ul className="mt-4 max-w-2xl space-y-2">
@@ -118,7 +130,7 @@ export default function Journey({experience}: {experience: Experience[]}) {
         });
       });
     },
-    {dependencies: [reducedMotion, loaded], scope: root}
+    {dependencies: [reducedMotion, loaded], scope: root, revertOnUpdate: true}
   );
 
   const total = experience.length + milestoneGroups.reduce((n, g) => n + g.items.length, 0);
@@ -152,7 +164,7 @@ export default function Journey({experience}: {experience: Experience[]}) {
 
           {experience.length > 0 && (
             <div className="mb-6">
-              <h3 className="eyebrow mb-8 pl-8 md:pl-12">Experience</h3>
+              <h3 className="eyebrow mb-8 pl-8 md:pl-12">My Contributions</h3>
               <ol>
                 {experience.map(e => (
                   <ExperienceItem key={e.id} e={e} />

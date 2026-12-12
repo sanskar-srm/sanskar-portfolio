@@ -1,0 +1,8 @@
+Moon surface and elevation maps: NASA Scientific Visualization Studio, CGI Moon Kit.
+https://svs.gsfc.nasa.gov/4720/
+LROC / LOLA data, NASA / GSFC / Arizona State University.
+Spacecraft are simplified mission-inspired models with artistic scale and orbits.
+Spacecraft references:
+ISRO Chandrayaan-2 payload handbook: https://www.isro.gov.in/media_isro/pdf/ResourcesPdf/hand_book_-_payloads_data_and_science.pdf
+NASA Orion European Service Module: https://www.nasa.gov/reference/european-service-module/
+NASA Apollo 11 press kit: https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_PressKit.pdf

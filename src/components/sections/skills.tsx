@@ -40,9 +40,10 @@ function VelocityMarquee() {
       return () => {
         gsap.ticker.remove(tick);
         st.kill();
+        tracks.forEach(track => track.style.removeProperty('transform'));
       };
     },
-    {dependencies: [reducedMotion, tier], scope: rows}
+    {dependencies: [reducedMotion, tier], scope: rows, revertOnUpdate: true}
   );
 
   const names = skills.map(s => s.name);
@@ -84,8 +85,9 @@ export default function Skills() {
         once: true,
         onEnter: batch => gsap.to(batch, {y: 0, opacity: 1, rotateX: 0, duration: 1.2, stagger: 0.07, ease: 'expo.out'}),
       });
+      return () => { gsap.killTweensOf(items); };
     },
-    {dependencies: [reducedMotion, loaded], scope: grid}
+    {dependencies: [reducedMotion, loaded], scope: grid, revertOnUpdate: true}
   );
 
   return (

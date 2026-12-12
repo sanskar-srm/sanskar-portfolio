@@ -8,6 +8,7 @@ const blank = (): Experience => ({
   id: crypto.randomUUID(),
   role: '',
   company: '',
+  logo: '',
   location: '',
   start: '',
   end: '',
@@ -97,6 +98,7 @@ export default function Dashboard({initial}: {initial: Experience[]}) {
       <ol className="mt-6 space-y-4">
         {items.map((e, i) => {
           const isOpen = open === e.id;
+          const dates = e.start ? `${e.start} — ${e.end || 'Present'}` : e.end;
           return (
             <li key={e.id} className="glass rounded-2xl">
               <div className="flex items-center gap-3 p-4">
@@ -108,7 +110,7 @@ export default function Dashboard({initial}: {initial: Experience[]}) {
                 >
                   <span className="block font-display text-lg font-semibold">{e.role || 'Untitled role'}</span>
                   <span className="block text-sm text-mist">
-                    {e.company || 'Company'} · {e.start || 'Start'} — {e.end || 'Present'}
+                    {e.company || 'Organization'}{dates && ` · ${dates}`}
                   </span>
                 </button>
                 <div className="flex items-center gap-1">
@@ -129,13 +131,16 @@ export default function Dashboard({initial}: {initial: Experience[]}) {
                   <Field label="Role *">
                     <input className="input-field" value={e.role} onChange={ev => update(e.id, {role: ev.target.value})} placeholder="Frontend Developer Intern" />
                   </Field>
-                  <Field label="Company *">
-                    <input className="input-field" value={e.company} onChange={ev => update(e.id, {company: ev.target.value})} placeholder="Company name" />
+                  <Field label="Organization *">
+                    <input className="input-field" value={e.company} onChange={ev => update(e.id, {company: ev.target.value})} placeholder="Company, club, or program name" />
                   </Field>
-                  <Field label="Start *">
+                  <Field label="Organization logo" hint="Use the path to a file in public, starting with /">
+                    <input className="input-field" value={e.logo} onChange={ev => update(e.id, {logo: ev.target.value})} placeholder="/logos/organization.png" />
+                  </Field>
+                  <Field label="Start">
                     <input className="input-field" value={e.start} onChange={ev => update(e.id, {start: ev.target.value})} placeholder="Jun 2025" />
                   </Field>
-                  <Field label="End" hint="Leave empty for “Present”">
+                  <Field label="End" hint="If you enter a start date, leave the end blank for “Present”">
                     <input className="input-field" value={e.end} onChange={ev => update(e.id, {end: ev.target.value})} placeholder="Aug 2025" />
                   </Field>
                   <Field label="Location">

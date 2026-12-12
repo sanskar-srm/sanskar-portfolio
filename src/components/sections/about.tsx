@@ -10,7 +10,6 @@ import {gsap, queueRefresh, useGSAP} from '@/lib/gsap';
 import {useApp} from '@/lib/store';
 import CountUp from '@/components/ui/count-up';
 import {Eyebrow} from '@/components/ui/reveal';
-import XRay from '@/components/ui/xray';
 
 const count = (key: string) => milestoneGroups.find(g => g.key === key)?.items.length ?? 0;
 
@@ -20,33 +19,6 @@ const stats = [
   {value: count('bootcamps') + count('courses'), label: 'Certifications & courses'},
   {value: skills.length, label: 'Core technologies'},
 ];
-
-function PortraitXRay() {
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-ink-950">
-      <Image
-        src={profile.photo}
-        alt=""
-        fill
-        sizes="(max-width: 1024px) 90vw, 36vw"
-        className="object-cover object-top [filter:grayscale(1)_invert(1)_contrast(1.7)_brightness(0.95)]"
-      />
-      <div className="absolute inset-0 bg-acid mix-blend-multiply" />
-      <div className="grid-bp absolute inset-0 opacity-70" />
-      <div className="scanlines absolute inset-0" />
-      <div className="absolute left-4 top-4 space-y-1 font-mono text-[10px] uppercase leading-relaxed text-ink-950">
-        <p>subject: {profile.firstName} {profile.lastName}</p>
-        <p>role: {profile.role}</p>
-        <p>status: building</p>
-      </div>
-      <div className="absolute bottom-4 right-4 font-mono text-[10px] uppercase text-ink-950">scan 01 / xray</div>
-      {/* corner brackets */}
-      {['left-3 top-3 border-l border-t', 'right-3 top-3 border-r border-t', 'left-3 bottom-3 border-l border-b', 'right-3 bottom-3 border-r border-b'].map(c => (
-        <span key={c} className={`absolute h-6 w-6 border-ink-950 ${c}`} />
-      ))}
-    </div>
-  );
-}
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
@@ -87,7 +59,7 @@ export default function About() {
         queueRefresh();
       };
     },
-    {dependencies: [tier, reducedMotion, loaded], scope: root}
+    {dependencies: [tier, reducedMotion, loaded], scope: root, revertOnUpdate: true}
   );
 
   return (
@@ -134,21 +106,16 @@ export default function About() {
 
           <div className="lg:col-span-5">
             <div data-portrait-frame className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-3xl border border-white/10">
-              <XRay reveal={<PortraitXRay />} className="h-full w-full" hint="Tap to x-ray">
-                <div data-portrait className="relative h-full w-full">
-                  <Image
-                    src={profile.photo}
-                    alt={`Portrait of ${profile.firstName} ${profile.lastName}`}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 90vw, 36vw"
-                    className="object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
-                </div>
-              </XRay>
-              <div className="pointer-events-none absolute bottom-5 left-5 z-20 flex items-center [@media(hover:none)]:hidden gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-bone/80">
-                <span className="h-1.5 w-1.5 rounded-full bg-acid" /> Hover to x-ray
+              <div data-portrait className="relative h-full w-full">
+                <Image
+                  src={profile.photo}
+                  alt={`Portrait of ${profile.firstName} ${profile.lastName}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 36vw"
+                  className="object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
               </div>
             </div>
           </div>

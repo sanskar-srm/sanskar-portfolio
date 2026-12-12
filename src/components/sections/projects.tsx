@@ -152,7 +152,7 @@ export default function Projects() {
         queueRefresh();
       };
     },
-    {dependencies: [tier, reducedMotion, loaded], scope: root}
+    {dependencies: [tier, reducedMotion, loaded], scope: root, revertOnUpdate: true}
   );
 
   return (
@@ -178,9 +178,7 @@ export default function Projects() {
         </div>
       </div>
 
-      {appProjects.map((app, i) => (
-        <AppShowcase key={app.title} app={app} index={i} />
-      ))}
+      {appProjects.length > 0 && <AppShowcase apps={appProjects} />}
 
       <div ref={pinRef} id="web-dev" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden py-24 lg:py-0">
         <div className="mx-auto mb-10 flex w-full max-w-[1600px] flex-wrap items-end justify-between gap-6 px-5 md:px-10 lg:mb-8">

@@ -25,6 +25,14 @@
     text-rendering: optimizeLegibility;
   }
 
+  html[data-reduced-motion] *,
+  html[data-reduced-motion] *::before,
+  html[data-reduced-motion] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   ::selection {
     @apply bg-acid text-ink-950;
   }

@@ -6,7 +6,7 @@ import {Suspense, useMemo, useRef} from 'react';
 import * as THREE from 'three';
 import {pointer} from '@/lib/live';
 
-/** Shared, mutable progress (0..1 across all screens) written by the showcase's scroll timeline. */
+/** Shared progress (0..1 across the selected app's screenshots). */
 export type ScreenProgress = {current: number};
 
 const BODY = {w: 1.62, h: 3.44, d: 0.19, r: 0.24};
@@ -133,7 +133,9 @@ function Phone({screens, progress}: {screens: string[]; progress: ScreenProgress
       <RoundedBox args={[BODY.w - 0.05, BODY.h - 0.05, 0.01]} radius={BODY.r - 0.02} smoothness={6} position={[0, 0, BODY.d / 2 - 0.002]}>
         <meshPhysicalMaterial color="#050507" roughness={0.08} metalness={0.2} clearcoat={1} />
       </RoundedBox>
-      <Screen screens={screens} progress={progress} />
+      <Suspense fallback={null}>
+        <Screen screens={screens} progress={progress} />
+      </Suspense>
       {/* dynamic island */}
       <RoundedBox args={[0.44, 0.13, 0.01]} radius={0.06} smoothness={4} position={[0, SCREEN.h / 2 - 0.17, BODY.d / 2 + 0.014]}>
         <meshBasicMaterial color="#000" />

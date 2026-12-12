@@ -12,7 +12,7 @@ export const hackathonData: Milestone[] = [
     title: 'Global AI Buildathon 2025',
     issuer: 'Girls Leading Tech',
     award: 'Participation',
-    imageUrl: '/hackathonCert/buildathon.jpg',
+    imageUrl: '/certificates/hackathons/global-ai-buildathon-2025.jpg',
   },
   {
     title: 'Ctrl + Space Hackathon',
@@ -29,14 +29,14 @@ export const bootcampData: Milestone[] = [
     title: 'Solution Architecture Job Simulation',
     issuer: 'Amazon Web Services',
     url: '#',
-    imageUrl: '/bootcampCert/AWS.jpg',
+    imageUrl: '/certificates/bootcamps/aws-solution-architecture.jpg',
   },
 ];
 
 export const coursesData: Milestone[] = [
-  {title: 'OCI AI Foundations Associate', issuer: 'Oracle', url: '#', imageUrl: '/courseCert/OCIai.jpg'},
-  {title: 'Advanced React JS Frontend', issuer: 'Udemy', url: '#', imageUrl: '/courseCert/react.jpg'},
-  {title: 'Web Development', issuer: 'Udemy', url: '#', imageUrl: '/courseCert/WebDev.jpg'},
+  {title: 'OCI AI Foundations Associate', issuer: 'Oracle', url: '#', imageUrl: '/certificates/courses/oracle-oci-ai-foundations.jpg'},
+  {title: 'Advanced React JS Frontend', issuer: 'Udemy', url: '#', imageUrl: '/certificates/courses/advanced-react-frontend.jpg'},
+  {title: 'Web Development', issuer: 'Udemy', url: '#', imageUrl: '/certificates/courses/web-development.jpg'},
 ];
 
 const visible = (list: Milestone[]) => list.filter(m => !m.hidden);

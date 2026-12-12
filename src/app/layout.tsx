@@ -1,5 +1,6 @@
 import type {Metadata, Viewport} from 'next';
 import {Inter, Instrument_Serif, JetBrains_Mono, Syne} from 'next/font/google';
+import {profile} from '@/content/profile';
 import './globals.css';
 
 const display = Syne({subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-display', display: 'swap'});
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Sanskar Bhadani — Software Engineer',
     description: 'Full-stack developer building scalable, user-friendly applications and exploring generative AI.',
-    images: ['/profile.jpg'],
+    images: [profile.photo],
     type: 'website',
   },
 };

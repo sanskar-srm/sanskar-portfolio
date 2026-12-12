@@ -59,7 +59,7 @@ export function SplitReveal({children, as: Tag = 'div', id, className, mode = 'l
       });
       return () => split.revert();
     },
-    {dependencies: [tier, reducedMotion, loaded], scope: ref}
+    {dependencies: [tier, reducedMotion, loaded], scope: ref, revertOnUpdate: true}
   );
 
   return (

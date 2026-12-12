@@ -12,6 +12,7 @@ export default function ScrollProgress() {
   const fill = useRef<HTMLDivElement>(null);
   const chapter = useApp(s => s.chapter);
   const loaded = useApp(s => s.loaded);
+  const reducedMotion = useApp(s => s.reducedMotion);
 
   useEffect(() => {
     const tick = () => {
@@ -49,7 +50,7 @@ export default function ScrollProgress() {
               initial={{y: '100%'}}
               animate={{y: 0}}
               exit={{y: '-100%'}}
-              transition={{duration: 0.6, ease: [0.19, 1, 0.22, 1]}}
+              transition={{duration: reducedMotion ? 0 : 0.6, ease: [0.19, 1, 0.22, 1]}}
             >
               {String(chapter).padStart(2, '0')}
             </motion.span>
